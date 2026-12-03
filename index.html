@@ -298,6 +298,7 @@ h1{
   transition:filter .5s var(--ease),transform .6s var(--ease);
 }
 .project:hover .thumb img{filter:saturate(1.05) brightness(1);transform:scale(1.03)}
+.thumb-portrait img{object-fit:contain;background:#0b0b09}
 .thumb.tile{
   display:flex;flex-direction:column;justify-content:flex-end;gap:.55rem;
   padding:1.05rem;background:linear-gradient(150deg,#1d1a14,#12110e);
@@ -342,7 +343,7 @@ h1{
 .project-links a{position:relative;z-index:2;color:var(--gold);text-decoration:none}
 .project-links a:hover{text-decoration:underline}
 .github-banner{
-  grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;
+  grid-column:span 2;flex-direction:row;align-items:center;justify-content:space-between;
   gap:1rem;padding:1.1rem 1.25rem;text-decoration:none;color:inherit;
 }
 .github-banner:hover{background:var(--gold-soft)}
@@ -430,6 +431,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
 
 @media (max-width:900px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid article.project:last-of-type{grid-column:span 2}
 }
 @media (max-width:800px){
   .feature-wide{grid-template-columns:1fr}
@@ -458,6 +460,8 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
   .book{grid-template-columns:1fr}
   .book img{max-width:200px}
   .contact-actions{margin-left:0}
+  .grid article.project:last-of-type{grid-column:auto}
+  .github-banner{grid-column:1/-1}
 }
 @media (max-width:560px){
   .bg{opacity:.05}
@@ -617,7 +621,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="assets/projects/miniheist.jpg" alt="mini-heist" width="1200" height="882" loading="lazy" decoding="async"></div>
+          <div class="thumb thumb-portrait"><img src="assets/projects/miniheist.png" alt="mini-heist" width="919" height="1196" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <p class="project-top"><span class="num">04</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/mini-heist" target="_blank" rel="noopener">mini-heist</a></h3>
@@ -627,7 +631,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="assets/projects/mauiweb.jpg" alt="maui-web-explorer" width="1200" height="367" loading="lazy" decoding="async"></div>
+          <div class="thumb"><img src="assets/projects/mauiweb.png" alt="maui-web-explorer" width="2329" height="1316" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <p class="project-top"><span class="num">05</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/maui-web-explorer" target="_blank" rel="noopener">maui-web-explorer</a></h3>
@@ -650,7 +654,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="assets/projects/kalkulator.jpg" alt="kalkulator-arrahnu" width="1200" height="478" loading="lazy" decoding="async"></div>
+          <div class="thumb"><img src="assets/projects/kalkulator.png" alt="kalkulator-arrahnu" width="1200" height="800" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <p class="project-top"><span class="num">07</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/kalkulator-arrahnu" target="_blank" rel="noopener">kalkulator-arrahnu</a></h3>
@@ -661,11 +665,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb tile tile-ledger" aria-hidden="true">
-            <span class="tile-label">Rekod SSJ</span>
-            <span class="big">999.9</span>
-            <div class="rows"><span>916 · 22g</span><span>835 · 10g</span><span>Lejar emas</span></div>
-          </div>
+          <div class="thumb"><img src="assets/projects/rekod.png" alt="Rekod SSJ" width="1200" height="800" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <p class="project-top"><span class="num">08</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/rekod-ssj" target="_blank" rel="noopener">rekod-ssj</a></h3>
@@ -675,34 +675,9 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="assets/projects/azmawee.jpg" alt="azmawee.github.io" width="1200" height="630" loading="lazy" decoding="async"></div>
+          <div class="thumb"><img src="assets/projects/mauiai.png" alt="Maui-AI-Gajah-Terbang" width="1669" height="927" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <p class="project-top"><span class="num">09</span></p>
-            <h3><a class="project-link" href="https://github.com/azmawee/azmawee.github.io" target="_blank" rel="noopener">azmawee.github.io</a></h3>
-            <p class="project-desc" data-i18n="d_site">Laman peribadi ini. HTML biasa, tiada framework, tiada penjejak.</p>
-            <p class="project-meta">Web · HTML</p>
-            <p class="project-links"><a href="https://azmawee.github.io" target="_blank" rel="noopener">Live</a></p>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="thumb tile tile-profile" aria-hidden="true">
-            <span class="tile-label">README.md</span>
-            <span class="big">Tengku Azmawee</span>
-            <code>ex-BNM · ex-CIMB<br>FreeBSD · security · open source</code>
-          </div>
-          <div class="project-body">
-            <p class="project-top"><span class="num">10</span></p>
-            <h3><a class="project-link" href="https://github.com/azmawee/profile" target="_blank" rel="noopener">profile</a></h3>
-            <p class="project-desc" data-i18n="d_profile">Profil GitHub: self-hosting, FreeBSD, pemuliharaan game retro dan open source.</p>
-            <p class="project-meta">Profil</p>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="thumb"><img src="assets/projects/mauiai.jpg" alt="Maui-AI-Gajah-Terbang" width="1200" height="772" loading="lazy" decoding="async"></div>
-          <div class="project-body">
-            <p class="project-top"><span class="num">11</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/Maui-AI-Gajah-Terbang" target="_blank" rel="noopener">Maui-AI-Gajah-Terbang</a></h3>
             <p class="project-desc" data-i18n="d_mauiai">Pembantu penyelidikan Streamlit dengan LLM tempatan (LM Studio) dan carian DuckDuckGo.</p>
             <p class="project-meta">AI · Python</p>
