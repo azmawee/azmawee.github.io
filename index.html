@@ -269,7 +269,21 @@ h1{
 .arrow{width:17px;height:17px;flex:none;color:var(--muted);transition:transform .3s var(--ease),color .3s var(--ease)}
 
 /* portfolio */
-.featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.live-feature{border:1px solid var(--line);padding:1.25rem;margin-bottom:1rem}
+.live-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.live-head h3{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:.2rem 0 .5rem}
+.live-head h3 a{color:inherit;text-decoration:none}
+.live-head h3 a:hover{color:var(--gold)}
+.live-head .project-desc{max-width:62ch}
+.live-head .project-links{flex:none}
+.live-map{min-width:0}
+.live-map .hpw{max-width:none}
+.live-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(217,169,79,.5);padding:.1rem .35rem}
+.feature-wide{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);margin-bottom:1rem;border:1px solid var(--line);position:relative;transition:border-color .3s var(--ease)}
+.feature-wide:hover{border-color:rgba(217,169,79,.6)}
+.feature-wide .thumb{aspect-ratio:16/9;border-bottom:0;border-right:1px solid var(--line)}
+.feature-wide .project-body{padding:1.2rem}
+.feature-wide h3{font-size:1.5rem}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
 .project{
   position:relative;display:flex;flex-direction:column;
@@ -277,13 +291,31 @@ h1{
   transition:border-color .3s var(--ease),background-color .3s var(--ease);
 }
 .project:hover,.project:focus-within{border-color:rgba(217,169,79,.6);background:rgba(217,169,79,.03)}
-.thumb{aspect-ratio:16/9;overflow:hidden;background:var(--bg-soft);border-bottom:1px solid var(--line)}
+.thumb{aspect-ratio:4/3;overflow:hidden;background:var(--bg-soft);border-bottom:1px solid var(--line);position:relative}
 .thumb img{
   width:100%;height:100%;object-fit:cover;display:block;
-  filter:grayscale(1) brightness(.82) contrast(1.05);
+  filter:saturate(.92) brightness(.96);
   transition:filter .5s var(--ease),transform .6s var(--ease);
 }
-.project:hover .thumb img{filter:none;transform:scale(1.02)}
+.project:hover .thumb img{filter:saturate(1.05) brightness(1);transform:scale(1.03)}
+.thumb.tile{
+  display:flex;flex-direction:column;justify-content:flex-end;gap:.55rem;
+  padding:1.05rem;background:linear-gradient(150deg,#1d1a14,#12110e);
+  font-family:var(--mono);overflow:hidden;
+}
+.thumb.tile::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:28px 28px;opacity:.22;pointer-events:none;
+}
+.thumb.tile > *{position:relative;z-index:1}
+.tile-label{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.tile code{font-size:.72rem;line-height:1.65;color:var(--muted);white-space:pre-wrap;margin:0}
+.tile .big{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);line-height:1;color:var(--text);letter-spacing:-.02em}
+.tile-ledger{justify-content:space-between}
+.tile-ledger .big{color:var(--gold);font-size:2.4rem}
+.tile-ledger .rows{display:flex;flex-direction:column;gap:.15rem;font-size:.7rem;color:var(--muted);letter-spacing:.04em}
+.tile-profile .big{font-size:1.35rem}
 .project-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
 .project-top{
   display:flex;align-items:center;gap:.55rem;margin:0;
@@ -309,9 +341,6 @@ h1{
 .project-links{display:flex;gap:.9rem;margin:0;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
 .project-links a{position:relative;z-index:2;color:var(--gold);text-decoration:none}
 .project-links a:hover{text-decoration:underline}
-.feature .thumb{aspect-ratio:21/9}
-.feature .project-body{padding:1.15rem 1.2rem 1.25rem}
-.feature h3{font-size:1.32rem}
 .github-banner{
   grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;
   gap:1rem;padding:1.1rem 1.25rem;text-decoration:none;color:inherit;
@@ -400,8 +429,11 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
 .credit{font-size:.82rem;color:var(--muted);margin:.5rem 0 0}
 
 @media (max-width:900px){
-  .featured{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:800px){
+  .feature-wide{grid-template-columns:1fr}
+  .feature-wide .thumb{border-right:0;border-bottom:1px solid var(--line)}
 }
 @media (max-width:820px){
   .nav{position:static}
@@ -435,6 +467,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
   .profile-text > *{animation:none}
 }
 </style>
+<link rel="stylesheet" href="https://freebsd.my/assets/honeypot-map-embed-v2.css">
 </head>
 <body id="top">
 <a class="skip" href="#main" data-i18n="skip">Lompat ke kandungan</a>
@@ -546,33 +579,35 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         <p class="section-note" data-i18n="selected">Selected work 2001-2026</p>
       </div>
 
-      <div class="featured">
-        <article class="project feature">
-          <div class="thumb"><img src="https://opengraph.githubassets.com/1/azmawee/myhoneypot" alt="myhoneypot" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
-          <div class="project-body">
-            <p class="project-top"><span class="num">01</span><span class="badge" data-i18n="featured">Featured</span></p>
-            <h3><a class="project-link" href="https://github.com/azmawee/myhoneypot" target="_blank" rel="noopener">myhoneypot</a></h3>
+      <article class="live-feature">
+        <div class="live-head">
+          <div>
+            <p class="project-top"><span class="num">01</span><span class="badge" data-i18n="featured">Featured</span><span class="live-tag">Live</span></p>
+            <h3><a href="https://github.com/azmawee/myhoneypot" target="_blank" rel="noopener">myhoneypot</a></h3>
             <p class="project-desc" data-i18n="d_myhoneypot">Data honeypot awam untuk statistik, peta dan penyelidikan keselamatan.</p>
             <p class="project-meta">Security · JavaScript · &#9733; 1</p>
-            <p class="project-links"><a href="https://freebsd.my/serangan/" target="_blank" rel="noopener">Live</a></p>
           </div>
-        </article>
+          <p class="project-links"><a href="https://freebsd.my/serangan/" target="_blank" rel="noopener">freebsd.my/serangan</a><a href="https://github.com/azmawee/myhoneypot" target="_blank" rel="noopener">Repo</a></p>
+        </div>
+        <div class="live-map">
+          <div data-honeypot-map style="background:#070707;color:#f2f2f0;padding:0 16px;border-radius:4px;"></div>
+        </div>
+      </article>
 
-        <article class="project feature">
-          <div class="thumb"><img src="https://opengraph.githubassets.com/1/azmawee/EmperorReborn" alt="EmperorReborn" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
-          <div class="project-body">
-            <p class="project-top"><span class="num">02</span><span class="badge" data-i18n="featured">Featured</span></p>
-            <h3><a class="project-link" href="https://github.com/azmawee/EmperorReborn" target="_blank" rel="noopener">EmperorReborn</a></h3>
-            <p class="project-desc" data-i18n="d_emperor">Launcher dan patcher sumber terbuka untuk Emperor: Battle for Dune di Windows 10/11, dengan widescreen 16:9 dan multiplayer.</p>
-            <p class="project-meta">Game · C · &#9733; 43</p>
-            <p class="project-links"><a href="https://azmawee.github.io/EmperorReborn/" target="_blank" rel="noopener">Live</a></p>
-          </div>
-        </article>
-      </div>
+      <article class="project feature-wide">
+        <div class="thumb"><img src="assets/projects/emperor.jpg" alt="EmperorReborn" width="1200" height="675" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <p class="project-top"><span class="num">02</span><span class="badge" data-i18n="featured">Featured</span></p>
+          <h3><a class="project-link" href="https://github.com/azmawee/EmperorReborn" target="_blank" rel="noopener">EmperorReborn</a></h3>
+          <p class="project-desc" data-i18n="d_emperor">Launcher dan patcher sumber terbuka untuk Emperor: Battle for Dune di Windows 10/11, dengan widescreen 16:9 dan multiplayer.</p>
+          <p class="project-meta">Game · C · &#9733; 43</p>
+          <p class="project-links"><a href="https://azmawee.github.io/EmperorReborn/" target="_blank" rel="noopener">Live</a></p>
+        </div>
+      </article>
 
       <div class="grid">
         <article class="project">
-          <div class="thumb"><img src="https://opengraph.githubassets.com/1/azmawee/notegrit" alt="notegrit" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+          <div class="thumb"><img src="assets/projects/notegrit.jpg" alt="notegrit" width="1178" height="889" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <p class="project-top"><span class="num">03</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/notegrit" target="_blank" rel="noopener">notegrit</a></h3>
@@ -582,7 +617,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="https://opengraph.githubassets.com/1/azmawee/mini-heist" alt="mini-heist" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+          <div class="thumb"><img src="assets/projects/miniheist.jpg" alt="mini-heist" width="1200" height="882" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <p class="project-top"><span class="num">04</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/mini-heist" target="_blank" rel="noopener">mini-heist</a></h3>
@@ -592,7 +627,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="https://opengraph.githubassets.com/1/azmawee/maui-web-explorer" alt="maui-web-explorer" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+          <div class="thumb"><img src="assets/projects/mauiweb.jpg" alt="maui-web-explorer" width="1200" height="367" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <p class="project-top"><span class="num">05</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/maui-web-explorer" target="_blank" rel="noopener">maui-web-explorer</a></h3>
@@ -602,7 +637,10 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="https://opengraph.githubassets.com/1/azmawee/DMARC_SPF_Changes_Check" alt="DMARC_SPF_Changes_Check" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+          <div class="thumb tile tile-terminal" aria-hidden="true">
+            <span class="tile-label">DMARC_SPF_Changes_Check</span>
+            <code>$ ./check.sh<br>v=DMARC1; p=reject<br>2 records changed</code>
+          </div>
           <div class="project-body">
             <p class="project-top"><span class="num">06</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/DMARC_SPF_Changes_Check" target="_blank" rel="noopener">DMARC_SPF_Changes_Check</a></h3>
@@ -612,7 +650,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="https://opengraph.githubassets.com/1/azmawee/kalkulator-arrahnu" alt="kalkulator-arrahnu" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+          <div class="thumb"><img src="assets/projects/kalkulator.jpg" alt="kalkulator-arrahnu" width="1200" height="478" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <p class="project-top"><span class="num">07</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/kalkulator-arrahnu" target="_blank" rel="noopener">kalkulator-arrahnu</a></h3>
@@ -623,7 +661,11 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="https://opengraph.githubassets.com/1/azmawee/rekod-ssj" alt="rekod-ssj" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+          <div class="thumb tile tile-ledger" aria-hidden="true">
+            <span class="tile-label">Rekod SSJ</span>
+            <span class="big">999.9</span>
+            <div class="rows"><span>916 · 22g</span><span>835 · 10g</span><span>Lejar emas</span></div>
+          </div>
           <div class="project-body">
             <p class="project-top"><span class="num">08</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/rekod-ssj" target="_blank" rel="noopener">rekod-ssj</a></h3>
@@ -633,7 +675,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="https://opengraph.githubassets.com/1/azmawee/azmawee.github.io" alt="azmawee.github.io" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+          <div class="thumb"><img src="assets/projects/azmawee.jpg" alt="azmawee.github.io" width="1200" height="630" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <p class="project-top"><span class="num">09</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/azmawee.github.io" target="_blank" rel="noopener">azmawee.github.io</a></h3>
@@ -644,7 +686,11 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="https://opengraph.githubassets.com/1/azmawee/profile" alt="profile" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+          <div class="thumb tile tile-profile" aria-hidden="true">
+            <span class="tile-label">README.md</span>
+            <span class="big">Tengku Azmawee</span>
+            <code>ex-BNM · ex-CIMB<br>FreeBSD · security · open source</code>
+          </div>
           <div class="project-body">
             <p class="project-top"><span class="num">10</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/profile" target="_blank" rel="noopener">profile</a></h3>
@@ -654,7 +700,7 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
         </article>
 
         <article class="project">
-          <div class="thumb"><img src="https://opengraph.githubassets.com/1/azmawee/Maui-AI-Gajah-Terbang" alt="Maui-AI-Gajah-Terbang" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+          <div class="thumb"><img src="assets/projects/mauiai.jpg" alt="Maui-AI-Gajah-Terbang" width="1200" height="772" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <p class="project-top"><span class="num">11</span></p>
             <h3><a class="project-link" href="https://github.com/azmawee/Maui-AI-Gajah-Terbang" target="_blank" rel="noopener">Maui-AI-Gajah-Terbang</a></h3>
@@ -971,5 +1017,6 @@ footer{padding-block:1.6rem 2.4rem;border-top:1px solid var(--line)}
   apply(lang);
 })();
 </script>
+<script src="https://freebsd.my/assets/honeypot-map-embed-v2.js" data-endpoint="https://freebsd.my/serangan/map.php" defer data-cfasync="false"></script>
 </body>
 </html>
